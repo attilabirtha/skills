@@ -10,11 +10,13 @@ Install dependencies:
 python3 -m pip install -r requirements.txt
 ```
 
-Generate a PDF:
+Generate a local sample PDF:
 
 ```bash
 python3 scripts/generate_offer.py --output outputs/proclick_offer.pdf
 ```
+
+For real client offers, the agent follows [the quotation procedure](references/odoo-quotation.md) to update company Odoo and attach the reviewed PDF. The standalone renderer only writes a local file.
 
 ## Files
 
@@ -25,10 +27,10 @@ python3 scripts/generate_offer.py --output outputs/proclick_offer.pdf
 
 ## Install For Codex
 
-Copy this folder to:
+Install from GitHub:
 
 ```bash
-~/.codex/skills/proclick-price-offer
+gh skill install attilabirtha/skills proclick-price-offer --agent codex --scope user
 ```
 
 Then ask:

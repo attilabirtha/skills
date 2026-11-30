@@ -1,5 +1,5 @@
 interface:
   display_name: "proClick Price Offer"
-  short_description: "Generate branded proClick offer PDFs"
-  default_prompt: "Use $proclick-price-offer to create a branded proClick commercial offer PDF."
+  short_description: "Prepare proClick offers and update Odoo quotations"
+  default_prompt: "Use $proclick-price-offer to create a client offer and update its quotation in company Odoo."
   brand_color: "#EF493E"

@@ -14,7 +14,10 @@ When the user asks to use or modify a skill:
 
 ## Current Skills
 
-- `skills/proclick-price-offer` - generate branded ProClick commercial offer PDFs.
+- `skills/birtha-writing-style` - personal email and WhatsApp writing guidance.
+- `skills/proclick-branding` - shared brand identity and official assets.
+
+- `skills/proclick-price-offer` - generate branded proClick commercial offers and save their quote data and reviewed PDF in company Odoo.
 - `skills/proclick-servers` - SSH access to Proclick's servers (services-proclick, agents-proclick) and the birtha home server via the ssh-mcp toolset.
 
 - `skills/proclick-presentation` - create proClick-branded decks using the bundled brand book and official assets.

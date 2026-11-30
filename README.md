@@ -26,7 +26,7 @@ python3 scripts/generate_offer.py --output outputs/proclick_offer.pdf
 Install for Codex:
 
 ```bash
-cp -R skills/proclick-price-offer ~/.codex/skills/
+gh skill install attilabirtha/skills proclick-price-offer --agent codex --scope user
 ```
 
 Then invoke:
@@ -63,7 +63,7 @@ Create proClick-branded presentations, ecommerce use-case decks, and implementat
 Install for Codex:
 
 ```bash
-cp -R skills/proclick-presentation ~/.codex/skills/
+gh skill install attilabirtha/skills proclick-presentation --agent codex --scope user
 ```
 
 Then invoke:
@@ -74,10 +74,31 @@ Use $proclick-presentation to create a branded presentation from my brief.
 
 The skill provides brand and composition guidance; use the host’s presentation authoring tools to generate the deck. Standalone commercial offer PDFs remain covered by `proclick-price-offer`.
 
+### `proclick-branding`
+
+Use the shared proClick identity, brand tokens, and official assets across collateral.
+
+### `birtha-writing-style`
+
+Draft email and WhatsApp messages in Attila’s voice using the channel-specific references.
+
+## Maintaining a skill in Codex
+
+From this checkout, link each skill you edit into the user discovery directory. Reconcile and move aside any existing installation of the same name first.
+
+```bash
+mkdir -p ~/.agents/skills
+ln -s "$PWD/skills/proclick-price-offer" ~/.agents/skills/proclick-price-offer
+```
+
+Codex reads the checked-out branch through the link. Commit and push changes to share them. Colleagues using the GitHub CLI install can check for updates with `gh skill update proclick-price-offer --dry-run`.
+
 ## Repository Layout
 
 ```text
 skills/
+  birtha-writing-style/
+  proclick-branding/
   proclick-presentation/
     SKILL.md
     AGENTS.md
