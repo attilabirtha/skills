@@ -16,7 +16,7 @@ Generate a local sample PDF:
 python3 scripts/generate_offer.py --output outputs/proclick_offer.pdf
 ```
 
-For real client offers, the agent follows [the quotation procedure](references/odoo-quotation.md) to update company Odoo and attach the reviewed PDF. The standalone renderer only writes a local file.
+For real client offers, the agent follows [the quotation procedure](references/odoo-quotation.md) to update company Odoo and link the quotation to the matching CRM opportunity and attach the reviewed PDF to both records. The standalone renderer only writes a local file.
 
 ## Files
 

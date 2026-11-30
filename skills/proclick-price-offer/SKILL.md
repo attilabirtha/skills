@@ -55,9 +55,9 @@ Read `references/offer-elements.md` when the offer needs detailed service module
 3. Keep the visual system intact: cream background, dark strategy spread, red accent, white cards, dark conclusion blocks.
 4. Update client-specific text, service wording, fees, payment terms, scope boundaries, KPIs, and company/contact data.
 5. Match the requested tax mode consistently: `TVA inclus`, `net + TVA`, `+ VAT`, or the language-appropriate equivalent. Do not infer that a media budget has the same tax treatment as agency services.
-6. For a real client offer, save the draft in company Odoo Sales and read back its number, lines, taxes and total using [the quotation and attachment procedure](references/odoo-quotation.md). A quote-data-only request ends after data verification. A PDF-only or design-only request stays local unless upload is requested.
+6. For a real client offer, resolve the matching CRM opportunity and save the linked draft in company Odoo Sales and read back its number, lines, taxes and total using [the quotation and attachment procedure](references/odoo-quotation.md). A quote-data-only request ends after data verification. A PDF-only or design-only request stays local unless upload is requested.
 7. Render the branded PDF into the workspace outputs directory, using the naming rule in the procedure for Odoo-bound files. Inspect every affected page and reconcile the PDF with the saved quotation.
-8. Upload the exact reviewed PDF as a binary attachment on that quotation. Verify the stored file and return the quotation number, record link, verified total and PDF. Report an incomplete upload separately from a successful quotation save.
+8. Attach the exact reviewed PDF to both the quotation and its CRM opportunity. Verify both attachments and the quotation’s opportunity ID. Return both record links, the quotation number, verified total and PDF. Report an incomplete upload separately from a successful quotation save.
 
 ## Content Pattern
 

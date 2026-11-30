@@ -44,7 +44,7 @@ pdftoppm -png outputs/proclick_offer.pdf tmp/proclick_offer
 
 6. Inspect the rendered pages for clipped text, poor contrast, wrong totals, tax/currency inconsistency, and scope that does not match the commercial table.
 
-7. For real client offers and quotation-data requests, follow [the Odoo quotation procedure](references/odoo-quotation.md). For a real client offer, resolve the quote number before rendering the delivery copy. Reconcile the PDF, upload it to that quotation, and verify the attachment as specified there.
+7. For real client offers and quotation-data requests, follow [the Odoo quotation procedure](references/odoo-quotation.md). For a real client offer, resolve the quote number before rendering the delivery copy. Reconcile the PDF, attach it to that quotation and its matched CRM opportunity, and verify both attachments and the record link as specified there.
 
 ## Content Rules
 

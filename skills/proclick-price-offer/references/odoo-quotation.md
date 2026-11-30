@@ -2,6 +2,12 @@
 
 Use the proClick company Odoo connector for commercial quotations. Apply this procedure to a real client offer or a requested quotation update. A sample, visual restyle, PDF-only request, or internal planning estimate carries no request to change sales data.
 
+## Match the CRM opportunity
+
+Start in company Odoo CRM. Resolve the customer and the specific deal using the supplied opportunity, the existing quotation relation, or matching scope and commercial context. Inspect archived matches as well. One customer may have several opportunities and one opportunity may have several quote revisions. If multiple deals fit, resolve the target before writing. For a new real offer with no matching deal, create a CRM opportunity (`crm.lead`, `type = opportunity`) using the verified customer, company and agreed scope. For a historical audit, record gaps without writing.
+
+Set `sale.order.opportunity_id` to that opportunity when creating the quotation. For an existing draft, verify or fill the link; resolve any conflicting link before changing it. Apply the issued-order revision rules below. Read back the quotation’s customer and opportunity ID and verify the target is the correct deal. A same-customer search result alone cannot verify this relationship.
+
 ## Identify the quotation
 
 1. Verify the operating company. Use the quote number or supplied Odoo link first. Read the quotation, its company, customer, state, currency, and existing lines. Without a quote number, match the customer by a reliable identifier and the opportunity or scope. Ask which record to use if more than one fits.
@@ -27,4 +33,5 @@ For a full client offer, the destination is company Odoo → Sales → Quotation
 2. Compute the byte length and SHA-1 of the file. Search `ir.attachment` within the target order using `res_model = sale.order`, `res_id = <order ID>` and the offer filename prefix. Reuse a verified matching checksum and size. Otherwise choose the next available revision and check again before creation.
 3. Through the company connector, call `create_records` on `ir.attachment` with `name` set to the final basename, `type = binary`, `mimetype = application/pdf`, `res_model = sale.order`, `res_id` set to the integer order ID, `public = false`, and `datas` set to the complete Base64-encoded PDF bytes without a data-URL prefix. Use a binary-capable authenticated upload on that same quotation if the connector cannot carry the file size. Keep encoded content out of chat and logs.
 4. Read back the attachment ID, name, MIME type, parent model, parent ID, file size and checksum. Match them to the local PDF and intended quotation. After a timeout, search and verify before retrying. If verification fails, keep the local PDF and report “quotation saved, PDF upload unverified” with the quotation number. Resume from upload on retry.
-5. Return the quotation number and record link, verified total and currency, local PDF, and the verified Odoo attachment filename. Saving the attachment does not invoke a send or confirmation action. Send, confirm or invoice only on user direction.
+5. Make the same reviewed PDF available in CRM → the matched opportunity → attachments. Create or reuse a private PDF attachment with `res_model = crm.lead` and `res_id = <opportunity ID>`. Use the quotation-prefixed filename, identical file bytes and the same checksum, size and parent verification as on the quotation. On retry, reconcile both destinations independently. A verified attachment on one record only is a partial delivery. Preserve prior revisions and distinguish quotations on the same opportunity by quotation number.
+6. Return the opportunity link, quotation number and record link, verified total and currency, local PDF, and the verified Odoo attachment filename. Saving the attachment does not invoke a send or confirmation action. Send, confirm or invoice only on user direction.
